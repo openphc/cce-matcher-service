@@ -367,7 +367,7 @@ It lives in [cce-common-util](https://github.com/openphc/cce-common-util/blob/re
 | `Condition` | `onsetDateTime` → `onsetPeriod.start` → `recordedDate` |
 | `AllergyIntolerance` | `onsetDateTime` → `recordedDate` → `lastOccurrence` |
 | `ServiceRequest` | `occurrenceDateTime` → `authoredOn` → `occurrencePeriod.end` |
-| `Consent` | `dateTime` |
+| `Consent` | `verification[].verificationDate` (latest) → `dateTime` |
 | `DiagnosticReport` | `effectiveDateTime` → `issued` → `effectivePeriod.end` |
 
 A `Period`'s `end` bound is always the last-resort candidate in each row above. It reflects "when it finished," not when the clinical act occurred. So every other field is tried first, including that same Period's `start` where present.
